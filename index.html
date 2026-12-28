@@ -196,7 +196,7 @@ dl.spec .hint { margin-left: 6px; font-size: .78rem; font-weight: 400; opacity: 
 <script>
 (function () {
   // abv: share of alcohol. sw: a sweetener the guest can turn up or down.
-  var L43 = 0.31, FG = 0.20, AO = 0.11, ML = 0.32, CP = 0.24, CS = 0.16, MR = 0.16, GN = 0.43, DR = 0.40, AP = 0.35, BO = 0.45, TQ = 0.40, RM = 0.40, AM = 0.23, OL = 0.30, AD = 0.225, BT = 0.45;
+  var L43 = 0.31, FG = 0.20, AO = 0.11, ML = 0.32, CP = 0.24, CS = 0.16, MR = 0.16, GN = 0.43, FN = 0.11, DR = 0.40, AP = 0.35, BO = 0.45, TQ = 0.40, RM = 0.40, AM = 0.23, OL = 0.30, AD = 0.225, BT = 0.45;
   function I(n, a, u, abv, sw) { return { n: n, a: a, u: u || "oz", abv: abv || 0, sw: !!sw }; }
 
   // Menu order: favorites first, then easy crowd-pleasers (pineapple drinks spaced out), tart sours, bitter, then stirred.
@@ -370,6 +370,12 @@ dl.spec .hint { margin-left: 6px; font-size: .78rem; font-weight: 400; opacity: 
     { id: "jack-apple-mule", name: "Jack Apple Mule", base: "Whiskey", glass: "tall", color: "#d49a3c", method: "built", garnish: "a lime wedge", tip: "Jack Daniel's own recipe: apple liqueur over ice with ginger beer and lime.", tl: "🍎🫧🍋",
       taste: "Crisp and sweet, with apple and ginger.",
       ing: [I("Jack Daniel's apple", 2, "oz", AP, 1), I("Lime juice", 0.5), I("Ginger beer", 3, "top")] },
+    { id: "corn-n-oil", name: "Corn 'n' Oil", base: "Rum", glass: "rocks", color: "#4a2c1e", method: "built", garnish: "a lime wedge", tip: "A Barbados classic. It's usually made with an aged Barbados or blackstrap rum, so dark rum is the closest swap.", tl: "🛢️🌽🍋",
+      taste: "Rich and spicy, with clove and lime.",
+      ing: [I("Dark rum", 2, "oz", DR), I("Velvet Falernum", 0.5, "oz", FN, 1), I("Lime juice", 0.5), I("Angostura bitters", 3, "dash", BT)] },
+    { id: "royal-bermuda-yacht-club", name: "Royal Bermuda Yacht Club", base: "Rum", glass: "coupe", color: "#e3b25f", method: "shaken", garnish: "a lime wheel", tip: "A Trader Vic recipe from 1947: a Daiquiri with falernum and orange liqueur. It's usually made with a Barbados or gold rum.", tl: "⛵🍋🌴",
+      taste: "Tart and spiced, with lime and clove.",
+      ing: [I("Dark rum", 2, "oz", DR), I("Lime juice", 0.75), I("Velvet Falernum", 0.5, "oz", FN, 1), I("Orange liqueur", 0.25, "oz", OL)] },
     { id: "elixir-tropical", name: "Elixir Tropical", base: "Rum", glass: "coupe", color: "#efc9a0", method: "shaken", garnish: "mint and a little grated nutmeg", tip: "Created in 2017 by Maurizio la Spina in Naples. It's made with light rum and 3 mint leaves shaken in.", tl: "🌴🌰🌿",
       taste: "Bright and nutty, with lime and almond.",
       ing: [I("Stiggins pineapple rum", 2, "oz", RM), I("Lime juice", 0.75), I("Orgeat", 0.75, "oz", 0, 1), I("Maraschino liqueur", 0.25, "oz", ML), I("Angostura bitters", 3, "dash", BT)] },
@@ -407,7 +413,7 @@ dl.spec .hint { margin-left: 6px; font-size: .78rem; font-weight: 400; opacity: 
   var STORE = "november-back-bar-v6";
   var BASES = ["All", "Montenegro", "Whiskey", "Rum", "Tequila", "Gin", "Campari", "Licor 43", "Frangelico"];
   var BY_ING = { "Montenegro": "Amaro Montenegro", "Campari": "Campari", "Licor 43": "Licor 43", "Frangelico": "Frangelico" };
-  var PROPER = /^(Stiggins|Jack Daniel|Amaro Montenegro|Angostura|Tanqueray|Campari|Licor 43|Frangelico)/;
+  var PROPER = /^(Stiggins|Jack Daniel|Amaro Montenegro|Angostura|Tanqueray|Campari|Licor 43|Frangelico|Velvet)/;
   var SODA = 2; // oz of soda water that lengthens a light shaken drink
   var UV = { dash: 0.03, drop: 0.02, squeeze: 0.25, pinch: 0, rim: 0, tsp: 1 / 6 };
   var DIL = { shaken: 1.25, stirred: 1.2, built: 1, hot: 1 };
