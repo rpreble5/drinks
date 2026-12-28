@@ -196,7 +196,7 @@ dl.spec .hint { margin-left: 6px; font-size: .78rem; font-weight: 400; opacity: 
 <script>
 (function () {
   // abv: share of alcohol. sw: a sweetener the guest can turn up or down.
-  var L43 = 0.31, FG = 0.20, AO = 0.11, ML = 0.32, CP = 0.24, CS = 0.16, MR = 0.16, GN = 0.43, FN = 0.11, DR = 0.40, AP = 0.35, BO = 0.45, TQ = 0.40, RM = 0.40, AM = 0.23, OL = 0.30, AD = 0.225, BT = 0.45;
+  var L43 = 0.31, FG = 0.20, AO = 0.11, ML = 0.32, CP = 0.24, CS = 0.16, MR = 0.16, GN = 0.43, FN = 0.11, VK = 0.40, DR = 0.40, AP = 0.35, BO = 0.45, TQ = 0.40, RM = 0.40, AM = 0.23, OL = 0.30, AD = 0.225, BT = 0.45;
   function I(n, a, u, abv, sw) { return { n: n, a: a, u: u || "oz", abv: abv || 0, sw: !!sw }; }
 
   // Menu order: favorites first, then easy crowd-pleasers (pineapple drinks spaced out), tart sours, bitter, then stirred.
@@ -376,6 +376,15 @@ dl.spec .hint { margin-left: 6px; font-size: .78rem; font-weight: 400; opacity: 
     { id: "royal-bermuda-yacht-club", name: "Royal Bermuda Yacht Club", base: "Rum", glass: "coupe", color: "#e3b25f", method: "shaken", garnish: "a lime wheel", tip: "A Trader Vic recipe from 1947: a Daiquiri with falernum and orange liqueur. It's usually made with a Barbados or gold rum.", tl: "⛵🍋🌴",
       taste: "Tart and spiced, with lime and clove.",
       ing: [I("Dark rum", 2, "oz", DR), I("Lime juice", 0.75), I("Velvet Falernum", 0.5, "oz", FN, 1), I("Orange liqueur", 0.25, "oz", OL)] },
+    { id: "moscow-mule", name: "Moscow Mule", base: "Vodka", glass: "tall", color: "#e8c25e", method: "built", garnish: "a lime wheel", tip: "Created in the 1940s. It's a buck: a spirit, ginger beer and lime.", tl: "🫚🍋🫧",
+      taste: "Crisp and spicy, with ginger and lime.",
+      ing: [I("Vodka", 2, "oz", VK), I("Lime juice", 0.75), I("Ginger beer", 4, "top")] },
+    { id: "salty-dog", name: "Salty Dog", base: "Vodka", glass: "tall", color: "#f2a58c", method: "built", garnish: "a grapefruit wedge", tip: "A Greyhound with a salted rim. It dates to the late 1950s, and it's also made with gin.", tl: "🐕🍊🧂",
+      taste: "Tart and juicy, with grapefruit and salt.",
+      ing: [I("Vodka", 2, "oz", VK), I("Grapefruit juice", 4), I("Salt", 1, "rim")] },
+    { id: "kamikaze", name: "Kamikaze", base: "Vodka", glass: "coupe", color: "#efe3a2", method: "shaken", garnish: "a lime wedge", tip: "Vodka's answer to the Margarita. It started as a shot, and this is the cocktail-size version.", tl: "⚡🍋🍊",
+      taste: "Tart and clean, with lime and orange.",
+      ing: [I("Vodka", 1.5, "oz", VK), I("Orange liqueur", 0.75, "oz", OL, 1), I("Lime juice", 0.75)] },
     { id: "elixir-tropical", name: "Elixir Tropical", base: "Rum", glass: "coupe", color: "#efc9a0", method: "shaken", garnish: "mint and a little grated nutmeg", tip: "Created in 2017 by Maurizio la Spina in Naples. It's made with light rum and 3 mint leaves shaken in.", tl: "🌴🌰🌿",
       taste: "Bright and nutty, with lime and almond.",
       ing: [I("Stiggins pineapple rum", 2, "oz", RM), I("Lime juice", 0.75), I("Orgeat", 0.75, "oz", 0, 1), I("Maraschino liqueur", 0.25, "oz", ML), I("Angostura bitters", 3, "dash", BT)] },
@@ -411,7 +420,7 @@ dl.spec .hint { margin-left: 6px; font-size: .78rem; font-weight: 400; opacity: 
       ing: [I("Bourbon", 2, "oz", BO), I("Licor 43", 0.5, "oz", L43, 1), I("Angostura bitters", 2, "dash", BT)] }
   ];
   var STORE = "november-back-bar-v6";
-  var BASES = ["All", "Montenegro", "Whiskey", "Rum", "Tequila", "Gin", "Campari", "Licor 43", "Frangelico"];
+  var BASES = ["All", "Montenegro", "Whiskey", "Rum", "Tequila", "Gin", "Vodka", "Campari", "Licor 43", "Frangelico"];
   var BY_ING = { "Montenegro": "Amaro Montenegro", "Campari": "Campari", "Licor 43": "Licor 43", "Frangelico": "Frangelico" };
   var PROPER = /^(Stiggins|Jack Daniel|Amaro Montenegro|Angostura|Tanqueray|Campari|Licor 43|Frangelico|Velvet)/;
   var SODA = 2; // oz of soda water that lengthens a light shaken drink
